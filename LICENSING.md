@@ -12,6 +12,15 @@ Files copied from elsewhere keep their own notices:
 | the other files of `blocks/`, `ci/`, `tools/`, `tests/` | TRX64U MultiCore and [trx64-mc/core-example](https://github.com/trx64-mc/core-example): GPL-3.0 |
 | `cores/apple2/` | GPL-3.0 unless a file says otherwise |
 
-<!-- Add a row for every file of cores/apple2/ under another licence. -->
+Rows of `cores/apple2/` under another licence (details and sha256 in `cores/apple2/rtl/NOTICE`):
+
+| Files | Licence |
+|---|---|
+| `cores/apple2/rtl/src/`, `rtl/mouse/applemouse.vhd` | NanoApple2: no licence text in the files; the repository declares GPL v3, and we treat the files so |
+| `cores/apple2/rtl/mouse/pia6821.vhd` | John E. Kent: "adheres to the GNU public license" |
+| `cores/apple2/rtl/mouse/jt6805/` | Jose Tejada: GPL v3 |
+| `cores/apple2/rtl/roms/hdd.a65` | AppleWin hard disk controller firmware: GPL v2 or later |
+
+A rights holder who sees a problem with a part listed here can write to this repository's issues; the part is removed.
 
 A `.cor` holds a bitstream made with AMD Vivado from these sources and an app linked from the SDK of TRX64U MultiCore.
