@@ -7,7 +7,7 @@ out=$(a2_workdir woz)
 python3 "$here/mkchr.py" "$out/chr.rom"
 python3 "$here/rom2hex.py" "$out/chr.rom" "$out/chr.hex"
 python3 "$here/mkrom.py" "$here/asm/woz.s" "$out/woz.hex" > /dev/null
-g++ -std=gnu++11 -O1 -I"$root/coreapp/cores" -o "$out/gen_track" "$here/gen_track.cc" "$root/coreapp/cores/apple2_nib.cc"
+g++ -std=gnu++11 -O1 -I"$root/cores/apple2/app/lib" -o "$out/gen_track" "$here/gen_track.cc" "$root/cores/apple2/app/lib/apple2_nib.cc"
 "$out/gen_track" "$out"
 a2_build tb_a2_woz "$out"
 ( cd "$out" && ghdl -r $A2_GHDL_OPTS tb_a2_woz -gDIR="$out" --ieee-asserts=disable 2>&1 | tee run.log | sed -n 's/^.*(report note): /  /p' )

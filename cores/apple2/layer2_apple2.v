@@ -1,4 +1,4 @@
-// T89: the Apple //e core as the layer-2 module of the TRX64U MultiCore host top. Same ports as every core (contract/layer2_ports.txt, T79.1), an
+// T89: the Apple //e core as the layer-2 module of the TRX64U MultiCore host top. Same ports as every core (blocks/contract/layer2_ports.txt, T79.1), an
 // Enhanced Apple //e behind them (cores/apple2/rtl, NanoApple2 and others, GPL v3: rtl/NOTICE). No 1541 and no IEC: the Apple
 // has neither; the cartridge slot and every pin the Apple does not use sit at the idle value the host's decoupler holds (top.v, T79.1 section 7,
 // T89 D10: real Apple II cards cannot work on the C64 cartridge port). tools/build_core.sh renames the module to `layer2` and builds it flat with the host top (a large core).

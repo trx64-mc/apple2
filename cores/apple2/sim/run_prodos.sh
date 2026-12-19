@@ -9,7 +9,7 @@ out=$(a2_workdir prodos${A2_DDR:-0}${A2_TAG:-})
 python3 "$here/rom2hex.py" "$A2_ROMS/apple2e.rom" "$out/apple2e.hex"
 python3 "$here/rom2hex.py" "$A2_ROMS/apple2e-video.rom" "$out/apple2e-video.hex"
 python3 "$here/rom2hex.py" "$here/media/wizard_replay_blk0-127.bin" "$out/img.hex"
-python3 - "$root/cores/apple2/rtl/roms/hdd_rom.h" "$out/hddrom.hex" <<'P'
+python3 - "$root/cores/apple2/app/lib/hdd_rom.h" "$out/hddrom.hex" <<'P'
 import re, sys
 b = re.findall(r"0x([0-9A-Fa-f]{2})", open(sys.argv[1]).read())
 assert len(b) == 256

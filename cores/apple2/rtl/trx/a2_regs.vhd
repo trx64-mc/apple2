@@ -3,7 +3,7 @@
 --   000-003 ID        "APL2"
 --   004 CAPS 0xC0     b6 page 6 (pixel layer), b7 RGB565 pixel layer: the host's, forwarded below
 --   005 CAPS2 0x02    b1 BUILD is there
---   006 CONTRACT      the contract version the core was written for (contract/VERSION)
+--   006 CONTRACT      the contract version the core was written for (blocks/contract/VERSION)
 --   007 CAPS3 0x0F    b0 pixel layer video, b1 mono audio, b2 two joysticks, b3 set (the machine follows the host's sys_clk in any mode, T316)
 --   008-00B BUILD     the bitstream's build stamp (USR_ACCESS)
 --   010 IRQ_EN, 014 IRQ_CAUSE (W1C)   b7 page flip done (px_ev_flip), b6 video frame start (px_ev_vsync), b5 an Apple frame is complete,
@@ -98,7 +98,7 @@ entity a2_regs is
 end entity;
 
 architecture rtl of a2_regs is
-  -- >>> generated from cores/apple2/app/gateware.toml (T264 S2): do not edit, `tools/toml_a_gen.py gen` rewrites it
+  -- >>> generated from cores/apple2/app/gateware.toml (T264 S2): do not edit, MultiCore's `tools/toml_a_gen.py gen` rewrote it
   constant R_IDENT_ID : integer := 16#000#;
   constant R_IDENT_CAPS : integer := 16#004#;
   constant R_IDENT_CAPS2 : integer := 16#005#;

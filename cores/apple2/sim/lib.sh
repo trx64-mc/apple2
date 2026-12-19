@@ -1,6 +1,6 @@
 # T89 benches: shared by the run scripts. GHDL only in a container (the Mac: container run --rm -v "$PWD":/w -w /w vc20-ghdl sh ...).
 # A run script sets `here` (this directory), sources this file, builds a bench with a2_build and runs it. a2_ctl (only the disk write
-# benches use it, tools/check_controls.py): a copy of the design with one line changed, which the bench has to FAIL on (output marked "ctl| ").
+# benches use it, MultiCore's tools/check_controls.py): a copy of the design with one line changed, which the bench has to FAIL on (output marked "ctl| ").
 root=$(cd "$here/../../.." && pwd)
 A2_GHDL_OPTS="--std=08 -fsynopsys -frelaxed -Wno-hide -Wno-shared -Wno-library"
 A2_SRC="

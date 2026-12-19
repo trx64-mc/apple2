@@ -1,4 +1,4 @@
-// The Apple //e descriptor (T89 §5 2026-10-19, T93 D3): ROMs from roms/apple2, the monitor settings, the resets, Disk II drives from the file
+// The Apple //e descriptor (MultiCore specs T89 §5, T93 D3): ROMs from the stick (roms/apple2), the monitor settings, the resets, Disk II drives from the file
 // browser (apple2_disk.cc) and the CAPS LOCK that the C64U's SHIFT LOCK drives. The register block is cores/apple2/rtl/trx/a2_regs.vhd.
 #include "hk_defaults.h"
 #include "ctx.h"

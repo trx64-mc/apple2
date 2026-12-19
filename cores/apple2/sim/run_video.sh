@@ -1,12 +1,12 @@
 #!/bin/sh
 # T89 S5: the picture (tb_a2_video.vhd + check_video.py). PROGS = the programs to run (default: text text80 hgr lores dhgr flip), "-" for none.
-# EXTRA = "scan" (the scanline option), "pal" (text and hgr on the PAL machine, T316); default "scan" when PROGS is not set. ci/sims.txt runs the parts as separate lines.
+# EXTRA = "scan" (the scanline option), "pal" (text and hgr on the PAL machine, T316); default "scan" when PROGS is not set. MultiCore's ci/sims.txt ran the parts as separate lines.
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 . "$here/lib.sh"
 [ -n "${PROGS+x}" ] || EXTRA=${EXTRA-scan}
 EXTRA=${EXTRA-}
-# one work directory per part: ci/sims.txt runs the parts as parallel benches, and they must not share one GHDL library
+# one work directory per part: MultiCore's ci/sims.txt ran the parts as parallel benches, and they must not share one GHDL library
 out=$(a2_workdir "video_$(printf %s "${PROGS-all}_${EXTRA}" | tr -c 'A-Za-z0-9' _)")
 python3 "$here/mkchr.py" "$out/chr.rom"
 python3 "$here/rom2hex.py" "$out/chr.rom" "$out/chr.hex"

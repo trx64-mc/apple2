@@ -7,7 +7,7 @@ out=$(a2_workdir hdd)
 python3 "$here/mkchr.py" "$out/chr.rom"
 python3 "$here/rom2hex.py" "$out/chr.rom" "$out/chr.hex"
 python3 "$here/mkrom.py" "$here/asm/hdd.s" "$out/hdd.hex" > /dev/null
-python3 - "$root/cores/apple2/rtl/roms/hdd_rom.h" "$out/hddrom.hex" <<'P'
+python3 - "$root/cores/apple2/app/lib/hdd_rom.h" "$out/hddrom.hex" <<'P'
 import re, sys
 b = re.findall(r"0x([0-9A-Fa-f]{2})", open(sys.argv[1]).read())
 assert len(b) == 256

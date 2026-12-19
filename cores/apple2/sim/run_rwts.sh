@@ -11,11 +11,11 @@ nib=${D1NIB:-1}
 python3 "$here/mkchr.py" "$out/chr.rom"
 python3 "$here/rom2hex.py" "$out/chr.rom" "$out/chr.hex"
 python3 "$here/mkrom.py" "$here/asm/rwts.s" "$out/rwts.hex" WDELAY=${WDELAY:-4} > /dev/null
-nibcc="$root/coreapp/cores/apple2_nib.cc"
-gen() { g++ -std=gnu++11 -O1 -I"$root/coreapp/cores" -o "$1/gen_rwts" "$here/gen_rwts.cc" "$2" && "$1/gen_rwts" "$1"; }
+nibcc="$root/cores/apple2/app/lib/apple2_nib.cc"
+gen() { g++ -std=gnu++11 -O1 -I"$root/cores/apple2/app/lib" -o "$1/gen_rwts" "$here/gen_rwts.cc" "$2" && "$1/gen_rwts" "$1"; }
 gen "$out" "$nibcc"
-g++ -std=gnu++11 -O1 -I"$root/coreapp/cores" -o "$out/chk_rwts" "$here/chk_rwts.cc" "$nibcc"
-g++ -std=gnu++11 -O1 -I"$root/coreapp/cores" -o "$out/chk_nibwrite" "$here/chk_nibwrite.cc" "$nibcc"
+g++ -std=gnu++11 -O1 -I"$root/cores/apple2/app/lib" -o "$out/chk_rwts" "$here/chk_rwts.cc" "$nibcc"
+g++ -std=gnu++11 -O1 -I"$root/cores/apple2/app/lib" -o "$out/chk_nibwrite" "$here/chk_nibwrite.cc" "$nibcc"
 "$out/chk_nibwrite" 1                      # the application's bits: a write of every data field keeps all address fields (the board loss of T89.1 was 8-bit gaps)
 "$out/chk_nibwrite" 0 > "$out/nw0.txt" && sed 's/^/ctl| /' "$out/nw0.txt"    # control: the bits of 8 cells per nibble lose them (exit 0 = it does)
 a2_build tb_a2_rwts "$out"

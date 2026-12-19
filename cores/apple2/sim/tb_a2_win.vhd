@@ -64,7 +64,7 @@ begin
     report "identity bytes read: " & integer'image(65) & " " & integer'image(80) & " (A P L 2)";
     rd(16#004#, d, ok); if d /= 16#C0# then report "CAPS " & integer'image(d); bad := bad + 1; end if;
     rd(16#005#, d, ok); if d /= 16#06# then report "CAPS2 " & integer'image(d); bad := bad + 1; end if;
-    rd(16#006#, d, ok); if d /= CONTRACT then report "contract version " & integer'image(d) & ", the repository's contract/VERSION says " & integer'image(CONTRACT); bad := bad + 1; end if;
+    rd(16#006#, d, ok); if d /= CONTRACT then report "contract version " & integer'image(d) & ", the repository's blocks/contract/VERSION says " & integer'image(CONTRACT); bad := bad + 1; end if;
     rd(16#007#, d, ok); if d /= 16#0F# then report "CAPS3 " & integer'image(d); bad := bad + 1; end if;
     -- the JTAG word 0 and 1
     dbg_a <= x"000"; wait for 10 ns;

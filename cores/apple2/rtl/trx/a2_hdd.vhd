@@ -4,7 +4,7 @@
 -- project), re-implemented here without its bus DMA and its sector buffer: the application moves the 512 bytes between the image file and
 -- main RAM through the base RAM window while the card holds the CPU (CPU_WAIT; the machine goes on running).
 -- PROVENANCE: registers and status codes from rtl/hdd.v; the card ROM is rtl/roms/hdd.a65 of the same repository (AppleWin firmware, GPL),
--- assembled by tools/build_hdd_rom.sh and written by the application into the ROM array (a2_core, WIN_SEL 8) while a unit is mounted.
+-- assembled from rtl/roms/hdd.a65 by MultiCore's tools/build_hdd_rom.sh (not in this repository; the result is app/lib/hdd_rom.h) and written by the application into the ROM array (a2_core, WIN_SEL 8) while a unit is mounted.
 --
 -- $C0F0 + x  (slot 7 device select)         read / write
 --   0  EXECUTE   read: runs the command in COMMAND. STATUS: 00 when the unit is mounted, else 01. READ / WRITE: the card stalls the CPU

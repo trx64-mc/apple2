@@ -25,7 +25,7 @@ reg [11:0] jsr_ua, jsr_ret, uaddr;
 
 // TRX64U MultiCore T89: the microcode ROM of NanoApple2 was a Gowin pROM (gowin_prom_uc.v, the contents of 6805.uc); here it is an inferred
 // ROM initialised from 6805.uc (one 39 bit word of binary digits a line, 4096 lines), registered like the Gowin block was. Vivado reads the
-// file from its working directory (cores/apple2/core_sources.tcl copies it there), the benches from the directory they run in.
+// file from its working directory (core.toml `data_files` and tools/build_core.sh copy it there), the benches from the directory they run in.
 reg  [38:0] ucode_rom [0:2**12-1];
 reg  [38:0] ucode_data;
 initial $readmemb("6805.uc", ucode_rom);

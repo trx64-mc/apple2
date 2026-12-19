@@ -52,7 +52,7 @@ begin
       if (s / 2) mod 2 = 0 then
         for j in 0 to 511 loop
           a := (mem + j) mod 65536;
-          if (s / 8) mod 2 = 1 and a >= 16#D000# and a < 16#E000# then a := a - 16#1000#; end if;   -- as coreapp/cores/apple2_hdd.cc: the CPU's LC bank 1 is the RAM $C000-$CFFF
+          if (s / 8) mod 2 = 1 and a >= 16#D000# and a < 16#E000# then a := a - 16#1000#; end if;   -- as app/lib/apple2_hdd.cc: the CPU's LC bank 1 is the RAM $C000-$CFFF
           if b < 128 then win_wr(app, ain, '0', a, to_integer(unsigned(img(b * 512 + j)))); else win_wr(app, ain, '0', a, 0); end if;
         end loop;
       end if;

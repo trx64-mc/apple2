@@ -1,4 +1,4 @@
-// T89.1 S5: a sector image's track as the application makes it (coreapp/cores/apple2_nib.cc), for tb_a2_woz.vhd. Writes sectrack.hex (the bits, one byte a line, MSB first)
+// T89.1 S5: a sector image's track as the application makes it (cores/apple2/app/lib/apple2_nib.cc), for tb_a2_woz.vhd. Writes sectrack.hex (the bits, one byte a line, MSB first)
 // and sectnib.hex (the nibbles a Disk II shift register finds in it, one a line, from bit 0). The bench plays the first through the drive and compares the bytes
 // a 6502 program reads with the second. Usage: gen_track <outdir>
 #include "apple2_nib.h"
