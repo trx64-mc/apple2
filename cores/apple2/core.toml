@@ -5,7 +5,7 @@
 id           = "apple2"
 name         = "Apple IIe"
 short        = "APL2"
-version      = "0.4.1"
+version      = "0.5.0"
 experimental = true
 # the blocks the gateware reads (each blocks/<name>/, staged by tools/build_core.sh): a change in another block does not move this core's key.
 blocks       = ["host", "common", "gideon", "icepi", "tools"]
