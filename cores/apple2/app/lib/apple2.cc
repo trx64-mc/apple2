@@ -187,7 +187,7 @@ static int mount_floppy(CoreCtx *c, const char *path, int drive, char *msg, int 
 {
     A2State *st = a2_state(c);
     if (!st->have_diskrom) {
-        snprintf(msg, msglen, "diskii.rom is not in the core's roms folder - the Disk II needs its boot ROM (reload the ROMs once it is there)");
+        snprintf(msg, msglen, "diskii.rom is not in the core's roms folder - the Disk II needs its boot ROM (choose Restart Core once it is there)");
         return 1;
     }
     if (a2_mount(c, path, drive, msg, msglen)) {

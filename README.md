@@ -1,6 +1,6 @@
 # Apple IIe
 
-A core for TRX64U MultiCore on the C64 Ultimate and the Ultimate 64 Elite II (XC7A50T). The core is `cores/apple2/`; its ID register
+A core for TRX64U MultiCore on the C64 Ultimate and the Ultimate 64 Elite II (XC7A50T or XC7A100T). The core is `cores/apple2/`; its ID register
 reads `APL2`.
 
 The Enhanced Apple IIe. State: **experimental**. It is the Apple IIe core of TRX64U MultiCore up to release 0.3.5, built here as a large core
@@ -15,6 +15,12 @@ What the code does:
   Writes go back to the image. `Create blank DSK` makes a new floppy image.
 - The AppleMouse card is in the core.
 
+## New in 0.6.0
+
+- **For both FPGAs**: a release holds one file for a board with the XC7A50T (`apple2.cor`) and one for a board with the XC7A100T (`apple2_100T.cor`), with the same version. F8 System of host 0.4.0 shows the board's FPGA. On the card the name is always `apple2.cor`.
+- **`Reset` and `Restart Core`** are the first two rows of F1. `Reset` resets the machine. `Restart Core` starts the core completely new, as from the host's menu: the core, the ROMs and the settings. The files in the media slots stay in. This needs MultiCore 0.4.0; an older host loads the ROMs again and resets the machine. `Reset` is the machine's Ctrl-Reset, as the row `Reset (Ctrl-Reset)` was; `Cold start` stays. The rows `Reload ROMs, cold start` and `Restart core` in F8 are gone.
+- **A new browser asks at the board**: the screen shows a question with a code, and RETURN allows it. One permission is good for the host and for all cores that have this change.
+
 ### ROMs
 
 No ROM is in this repository or in a `.cor`. Put these files into `cores/apple2/roms/` beside `apple2.cor`:
@@ -28,7 +34,7 @@ No ROM is in this repository or in a `.cor`. Put these files into `cores/apple2/
 ### Keys
 
 The hotkeys are on; the default modifier is `C= + CTRL` (CTRL types on this machine). With it: RESTORE opens the menu, `+` and `-` set the volume,
-`R` resets, `J` swaps the joystick ports, `P` changes the picture mode. F5 holds the settings, F7 the tasks (reset, cold start, eject, create blank DSK).
+`R` resets, `J` swaps the joystick ports, `P` changes the picture mode. F5 holds the settings, F1 the tasks (reset, restart, cold start, eject, create blank DSK).
 
 ### Issues
 
@@ -50,8 +56,9 @@ host menu. `manifest.json` and `SHA256SUMS` beside it give its SHA-256.
 
 ## Based on
 
-Made from [trx64-mc/core-example](https://github.com/trx64-mc/core-example). Its guides are in [docs/upstream/](docs/upstream/); this repository takes its
-updates by merging its release tags ([docs/upstream/updates.md](docs/upstream/updates.md)).
+Made from [trx64-mc/core-example](https://github.com/trx64-mc/core-example). Its guides are in [docs/upstream/](docs/upstream/); nothing is merged from it
+any more. `cores/<core>/stage.toml` lists every file a bitstream is built from, `trx64.sources.toml` names the source of each; newer blocks, scripts and SDKs come
+with `trx64mc-cli` ([docs/upstream/both-parts.md](docs/upstream/both-parts.md)).
 
 ## Licence
 
