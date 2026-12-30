@@ -22,6 +22,7 @@ What the code does:
 - **Mockingboard**: a stereo sound card in slot 4, on by default. It is the Mockingboard A: two 6522 with their timer interrupts, two AY-3-8913 (the first left, the second right), no speech chip. Games and music programs that look for a Mockingboard in slot 4 find it. Its sound is mixed with the Apple's speaker.
 - **F5, `Mockingboard (cold start)`**: `On` or `Off`. The card is put in or taken out at the next cold start (F1, `Cold start`). With `Off` slot 4 is empty, as in 0.6.0.
 - **F5, `Mockingboard sound`**: `Stereo` (the first chip left, the second right) or `Mono` (both chips on both sides). It changes at once.
+- **The LEDs of the keyboard board work**: the power lamp, SHIFT LOCK and, with `LED Load Indicator` = `On`, the drive lamp for floppy and hard disk. They stayed dark in 0.6.0.
 
 ## New in 0.6.0
 
