@@ -313,7 +313,7 @@ end architecture;
 -- handed to mclk by a toggle: the sample is stable for 682 clocks, mclk reads it two clocks after the toggle.
 -- T384: the Mockingboard's two sums (0..765 a side) are averaged over the same 682 clocks, their DC is taken out by a first order high pass
 -- (dc += (x - dc) / 1024, 7.2-7.5 Hz) and 8 x the rest is added to the speaker's sample of that side: at most 5,570,576 of 8,388,607. `mono`
--- gives both sides the mean of the two. mb_rst (reset, or the card is Off) clears the high pass: the sample is then the speaker's alone.
+-- gives both sides the mean of the two, taken behind the high pass, so switching it makes no step. mb_rst (reset, or the card is Off) clears the high pass: the sample is then the speaker's alone.
 -- `mute` (Freeze) forces the next samples to exactly 0; the high pass keeps its state for the time after it.
 ----------------------------------------------------------------------------------------------
 library ieee;
@@ -361,7 +361,7 @@ begin
     variable s : unsigned(9 downto 0);
     variable ny : signed(23 downto 0);
     variable m0, m1 : unsigned(19 downto 0);
-    variable m2 : unsigned(20 downto 0);
+    variable mm : signed(24 downto 0);
     variable h : signed(20 downto 0);
   begin
     if rising_edge(clk) then
@@ -382,12 +382,7 @@ begin
         end if;
         tgl <= not tgl;
         mq <= mute;
-        if mono = '1' then
-          m2 := resize(m0, 21) + resize(m1, 21);
-          mx(0) <= m2(20 downto 1); mx(1) <= m2(20 downto 1);
-        else
-          mx(0) <= m0; mx(1) <= m1;
-        end if;
+        mx(0) <= m0; mx(1) <= m1;
         macc <= (others => (others => '0'));
       else
         cnt <= cnt + 1;
@@ -408,8 +403,13 @@ begin
             dc(i) <= unsigned(signed(dc(i)) + resize(h, 30));
           end if;
         end if;
-        o(i) <= y + mz(i);
       end loop;
+      mm := resize(mz(0), 25) + resize(mz(1), 25);
+      if mono = '1' then
+        o(0) <= y + mm(24 downto 1); o(1) <= y + mm(24 downto 1);
+      else
+        o(0) <= y + mz(0); o(1) <= y + mz(1);
+      end if;
     end if;
   end process;
 
