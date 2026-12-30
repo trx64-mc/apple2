@@ -85,7 +85,7 @@ static const Setting settings[S_COUNT] = {
     { "Joystick ports", joy_names, 2, 0, WHEN_LIVE, "apple2.set_cfg", 0, 0, "input" },
     { "CAPS LOCK", caps_names, 3, CAPS_FOLLOW, WHEN_LIVE, "apple2.set_caps", 0, 0, "input" },
     { "LED Load Indicator", led_names, 2, 0, WHEN_LIVE, "led.load" },
-    { "Mockingboard (slot 4)", mb_names, 2, 1, WHEN_RESET, 0, &mb_bind },
+    { "Mockingboard (cold start)", mb_names, 2, 1, WHEN_RESET, 0, &mb_bind },
     { "Mockingboard sound", mbsnd_names, 2, 0, WHEN_LIVE, 0, &mbsnd_bind },
 };
 

@@ -11,7 +11,7 @@ What the code does:
 - The machine is NanoApple2's Enhanced Apple IIe (65C02, 80 columns, double hi-res, aux RAM in the DDR2) with our glue in `cores/apple2/rtl/trx/`.
 - The picture is a frame buffer of 560 x 384 pixels for the host's pixel layer. Settings: `Display` (colour, black and white, green, amber), `Palette`
   (Original, IIgs, AppleWin), `Scanlines`, `Character ROM set`, `System Mode` (PAL or NTSC), `Joystick ports`, `CAPS LOCK`, `LED Load Indicator`,
-  `Mockingboard (slot 4)` (On, Off), `Mockingboard sound` (Stereo, Mono).
+  `Mockingboard (cold start)` (On, Off), `Mockingboard sound` (Stereo, Mono).
 - Slot 6 is a bit level Disk II with two drives: `.dsk`, `.do`, `.nib`, `.woz`, `.po`, `.2mg`. Slot 7 is a hard disk card with two units: `.hdv`, `.po`, `.2mg`.
   Writes go back to the image. `Create blank DSK` makes a new floppy image.
 - Slot 4 is a Mockingboard: two 6522 and two AY-3-8913, six voices in stereo.
@@ -20,7 +20,7 @@ What the code does:
 ## New in 0.7.0
 
 - **Mockingboard**: a stereo sound card in slot 4, on by default. It is the Mockingboard A: two 6522 with their timer interrupts, two AY-3-8913 (the first left, the second right), no speech chip. Games and music programs that look for a Mockingboard in slot 4 find it. Its sound is mixed with the Apple's speaker.
-- **F5, `Mockingboard (slot 4)`**: `On` or `Off`. The card is put in or taken out at the next cold start (F1, `Cold start`). With `Off` slot 4 is empty, as in 0.6.0.
+- **F5, `Mockingboard (cold start)`**: `On` or `Off`. The card is put in or taken out at the next cold start (F1, `Cold start`). With `Off` slot 4 is empty, as in 0.6.0.
 - **F5, `Mockingboard sound`**: `Stereo` (the first chip left, the second right) or `Mono` (both chips on both sides). It changes at once.
 
 ## New in 0.6.0

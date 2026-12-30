@@ -113,7 +113,7 @@ apply = "led.load"
 
 # T384: the two bits of a2_machine.snd. The gateware takes the card (b0) while the machine is in its cold reset, the sound (b1) at once
 [[core_setting]]
-key = "Mockingboard (slot 4)"
+key = "Mockingboard (cold start)"
 values = ["Off", "On"]
 default = 1
 when = "reset"
