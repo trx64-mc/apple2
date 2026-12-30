@@ -2,13 +2,15 @@
 """mkrom.py <prog.s> <out.hex> [name=value ...]: assemble one of the benches' 6502 programs (asm/, written for this project, no Apple
 ROM call in any of them) with 64tass into the 16 KB system ROM image ($C000-$FFFF) and write it as hex, one byte a line.
 The program sets its own reset vector. name=value pairs are passed to 64tass as -D."""
-import os, subprocess, sys, tempfile
+import os, shutil, subprocess, sys, tempfile
 
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.abspath(os.path.join(here, "..", "..", ".."))
 src, out = sys.argv[1], sys.argv[2]
 defs = ["-D" + a for a in sys.argv[3:]]
-tass = os.path.join(root, "tools", "64tass.sh")
+tass = os.path.join(root, "tools", "64tass.sh")                      # MultiCore's wrapper; a tree without it takes the 64tass of the PATH
+if not os.path.exists(tass):
+    tass = shutil.which("64tass") or sys.exit("mkrom: no 64tass in the PATH")
 def tables():
     """tables.inc: data the programs copy around (written by this script, not typed in)."""
     out = []
