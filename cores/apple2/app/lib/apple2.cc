@@ -13,7 +13,7 @@
 #include <string.h>
 
 // ---- settings ------------------------------------------------------------------------------------------------------------
-enum { S_DISPLAY = 0, S_PALETTE, S_SCAN, S_CHARSET, S_SYSMODE, S_JOY, S_CAPS, S_LED, S_COUNT };
+enum { S_DISPLAY = 0, S_PALETTE, S_SCAN, S_CHARSET, S_SYSMODE, S_JOY, S_CAPS, S_LED, S_MB, S_MBSND, S_COUNT };
 
 static const char *const monitor_names[] = { "Colour", "Black and white", "Green", "Amber" };
 static const char *const palette_names[] = { "Original", "IIgs", "AppleWin" };
@@ -23,6 +23,10 @@ static const char *const sysmode_names[] = { "PAL", "NTSC" };   // T316: PAL = C
 enum { SYSMODE_PAL = 0, SYSMODE_NTSC };
 static const char *const joy_names[]     = { "Normal", "Swapped" };
 static const char *const led_names[]   = { "On", "Off" };   // T159 D-all: the A1200's "LED Load Indicator" (base operation led.load), case LED 1 = the gateware's drive activity
+static const char *const mb_names[]    = { "Off", "On" };     // T384: the Mockingboard in slot 4, the bits of A2_SND: the card at the next cold start, its sound at once
+static const char *const mbsnd_names[] = { "Stereo", "Mono" };
+static const RegBind mb_bind    = { A2_SND, 0, 1, 0 };
+static const RegBind mbsnd_bind = { A2_SND, 1, 1, 0 };
 static const char *const caps_names[]    = { "On", "Off", "Follow SHIFT LOCK" };
 enum { CAPS_ON = 0, CAPS_OFF, CAPS_FOLLOW };
 
@@ -81,6 +85,8 @@ static const Setting settings[S_COUNT] = {
     { "Joystick ports", joy_names, 2, 0, WHEN_LIVE, "apple2.set_cfg", 0, 0, "input" },
     { "CAPS LOCK", caps_names, 3, CAPS_FOLLOW, WHEN_LIVE, "apple2.set_caps", 0, 0, "input" },
     { "LED Load Indicator", led_names, 2, 0, WHEN_LIVE, "led.load" },
+    { "Mockingboard (slot 4)", mb_names, 2, 1, WHEN_RESET, 0, &mb_bind },
+    { "Mockingboard sound", mbsnd_names, 2, 0, WHEN_LIVE, 0, &mbsnd_bind },
 };
 
 static bool a2_any_mounted(CoreCtx *c)
@@ -377,7 +383,7 @@ static const char *const caps[] = { "floppy" };
 extern const CoreDesc apple2_desc;
 // T162 D3: the state block of the bug report (reads without side effects only)
 static const ReportReg report_regs[] = {
-    { "ID", A2_ID0, 4 }, { "CAPS2", A2_CAPS2, 1 }, { "CTRL", A2_CTRL, 1 }, { "CFG", A2_CFG, 1 }, { "CAPS", A2_CAPS, 1 },
+    { "ID", A2_ID0, 4 }, { "CAPS2", A2_CAPS2, 1 }, { "CTRL", A2_CTRL, 1 }, { "CFG", A2_CFG, 1 }, { "CAPS", A2_CAPS, 1 }, { "SND (b0 Mockingboard, b1 mono)", A2_SND, 1 },
     { "STATUS (b0 reset, b1 held, b2 cold)", A2_STATUS, 1 }, { "FRAMES", A2_FRAMES, 2 }, { "FB_LATEST", A2_FB_LATEST, 1 },
     { "FRAME_SEQ", A2_FRAME_SEQ, 1 }, { "WIN_SEL", A2_WIN_SEL, 1 },
 };

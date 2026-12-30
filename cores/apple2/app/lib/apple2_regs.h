@@ -21,6 +21,7 @@
 #define A2_ST_HELD      DRV_a2_machine_status_held_MASK
 #define A2_ST_COLD      DRV_a2_machine_status_cold_MASK
 #define A2_CAPS         A2_OFS(DRV_a2_machine_caps_ADDR)          // W b0: CAPS LOCK as the application knows it (the C64U's SHIFT LOCK), see a2_regs.vhd
+#define A2_SND          A2_OFS(DRV_a2_machine_snd_ADDR)          // b0 the Mockingboard in slot 4 (taken in the cold reset), b1 its sound mono (at once)
 #define A2_FRAMES       A2_OFS(DRV_a2_machine_frames_ADDR)          // 16 bit
 #define A2_FB_LATEST    A2_OFS(DRV_a2_video_fb_latest_ADDR)
 #define A2_FRAME_SEQ    A2_OFS(DRV_a2_video_frame_seq_ADDR)

@@ -63,7 +63,7 @@ names = ["diskii.rom"]
 sizes = [256]
 put_op = "apple2.put_diskrom"
 
-# ---- settings: six rows write the one register CFG (five through apple2.set_cfg, System Mode through apple2.set_sysmode), every item rereads all of them
+# ---- settings: six rows write the one register CFG (five through apple2.set_cfg, System Mode through apple2.set_sysmode), every item rereads all of them; the Mockingboard's two are bits of SND (reg_bind)
 [[core_setting]]
 key = "Display"
 values = ["Colour", "Black and white", "Green", "Amber"]
@@ -110,6 +110,19 @@ apply = "apple2.set_caps"
 key = "LED Load Indicator"
 values = ["On", "Off"]
 apply = "led.load"
+
+# T384: the two bits of a2_machine.snd. The gateware takes the card (b0) while the machine is in its cold reset, the sound (b1) at once
+[[core_setting]]
+key = "Mockingboard (slot 4)"
+values = ["Off", "On"]
+default = 1
+when = "reset"
+reg_bind = { reg = "a2_machine.snd", shift = 0, mask = 1 }
+
+[[core_setting]]
+key = "Mockingboard sound"
+values = ["Stereo", "Mono"]
+reg_bind = { reg = "a2_machine.snd", shift = 1, mask = 1 }
 
 # ---- tasks
 [[task]]
@@ -361,6 +374,11 @@ bytes = 1
 [[report_reg]]
 name = "CAPS"
 reg = "a2_machine.caps"
+bytes = 1
+
+[[report_reg]]
+name = "SND (b0 Mockingboard, b1 mono)"
+reg = "a2_machine.snd"
 bytes = 1
 
 [[report_reg]]
