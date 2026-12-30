@@ -168,6 +168,19 @@ size = 0x18
     name = "reset"
     value = 0x00000001
   [[block.property]]
+  name = "snd"
+  offset = 0x3
+  width = 8
+  dir = "rw"
+    [[block.property.field]]
+    name = "mockingboard"
+    shift = 0
+    bits = 1
+    [[block.property.field]]
+    name = "mono"
+    shift = 1
+    bits = 1
+  [[block.property]]
   name = "status"
   offset = 0x4
   width = 8

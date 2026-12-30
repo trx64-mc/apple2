@@ -8,6 +8,7 @@ A2_SRC="
   $root/cores/apple2/rtl/src/timing_generator.vhd $root/cores/apple2/rtl/src/video_generator.vhd
   $root/cores/apple2/rtl/src/drive_ii.vhd $root/cores/apple2/rtl/src/disk_ii.vhd $root/cores/apple2/rtl/src/apple2.vhd
   $root/cores/apple2/rtl/trx/a2_ram.vhd $root/cores/apple2/rtl/trx/a2_glue.vhd $root/cores/apple2/rtl/trx/a2_trk.vhd $root/cores/apple2/rtl/trx/a2_hdd.vhd
+  $root/cores/apple2/rtl/trx/a2_via6522.vhd $root/cores/apple2/rtl/trx/a2_ay8913.vhd $root/cores/apple2/rtl/trx/a2_mb.vhd
   $root/cores/apple2/rtl/trx/a2_palette_pkg.vhd $root/cores/apple2/rtl/trx/a2_pix.vhd $root/cores/apple2/rtl/trx/a2_win.vhd
   $root/cores/apple2/rtl/trx/a2_regs.vhd $root/cores/apple2/rtl/trx/a2_aux.vhd $root/cores/apple2/rtl/trx/a2_core.vhd"
 a2_workdir() { d="$here/build/$1"; mkdir -p "$d"; echo "$d"; }

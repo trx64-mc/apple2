@@ -51,12 +51,22 @@ terms as written in the file, what was changed (sha256 of the pristine upstream 
                               GPL v3 or later), source text in the file's own header. The only change is two comment lines at the top. NOT Apple code. The
                               256 bytes it assembles to are in app/lib/hdd_rom.h (the application embeds them) and are
                               byte-identical to the donor's rtl/roms/hdd.hex (2026-10-29).
+  rtl/trx/a2_via6522.vhd      T384: the 6522 of the Mockingboard. Gideon Zweijtzer, "GPL 3.0 - Free to use, distribute and change to your own needs" (header). Taken from the VC-20 core
+                              (https://github.com/trx64-mc/vc20, cores/vc20/rtl/src/vc20_via6522.vhd, which has it from https://github.com/MiSTle-Dev/VIC20Nano).
+                              [0f0f8b52d69a46e7ee89c20c83ea2fa233c2fc75bf71bb5593b2521967c7e213]  Changed: the entity's name; IER reads bit 7 as 1; the reset leaves the latches and
+                              the counters of the timers alone; start values for the registers.
+  rtl/trx/a2_ay8913.vhd       T384: the AY-3-8913 of the Mockingboard. A YM-2149 / AY-3-8910 by MikeJ, Copyright (c) MikeJ, January 2005, all rights reserved, BSD style terms with
+                              three conditions (header), with the changes of the ZX Spectrum Next (https://gitlab.com/SpectrumNext/ZX_Spectrum_Next_FPGA; listed in the header).
+                              Taken from the ZX Next core of TRX64U MultiCore, cores/zxnext/rtl/audio/ym2149.vhd.
+                              [f08734b72d5c8f450afb1fc17c9dba80b59b1321958aa078e42f4d6fc4cce422]  Changed: the entity's name; the reset clears R7; R7, R14 and R15 read back
+                              as on the AY-3-8913, which has no I/O ports; start values for the registers.
+  rtl/trx/a2_mb.vhd           T384, written for this project: the card around the two (address decoder, clock, bus control of the AYs, interrupt).
   rtl/trx/*.vhd (other)       written for this project, no upstream code. Where a block follows a circuit of another core in this
                               repository (a2_pix.vhd: nes_pixw.v; a2_win.vhd: nes_win.v / vc20_win; a2_regs.vhd: nes_regs.v), the file says so.
 
 Not used from upstream (on purpose): floppy_track.sv (LGPL v3, Sorgelig; the track window is a2_trk.vhd), sdram*.v, the hdmi/ and misc/ board parts,
-hdd.vhd (the hard disk card is a2_hdd.vhd, T89.1), ssc.vhd (out, T89 section 4), gen_uart.v / uart6551 (SSC), mockingboard/ (phase 2, Q7; via6522.vhd carries "do not copy without written permission"
-and is never to be used), keyboard.vhd (USB scan codes; the C64 matrix table is a2_keys), gowin_* wrappers, roms/*.mi and every ROM-carrying
+hdd.vhd (the hard disk card is a2_hdd.vhd, T89.1), ssc.vhd (out, T89 section 4), gen_uart.v / uart6551 (SSC), mockingboard/ (the card is a2_mb.vhd, T384; upstream's via6522.vhd carries "do not copy without written
+permission": it was not opened and is never to be used), keyboard.vhd (USB scan codes; the C64 matrix table is a2_keys), gowin_* wrappers, roms/*.mi and every ROM-carrying
 VHDL file (disk_ii_rom.vhd, hdd_rom.vhd, ssc_rom.vhd, applemouse_rom.vhd, applemouse_mcu_rom.vhd).
 Not used from Apple-II_MiSTer (github.com/MiSTer-devel/Apple-II_MiSTer): nothing (T89 Q2: no composite decoder).
 

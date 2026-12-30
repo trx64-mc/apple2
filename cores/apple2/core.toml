@@ -1,11 +1,12 @@
 # The Apple IIe core (T89): the Enhanced Apple IIe of NanoApple2 (MiSTle-Dev, Szombathelyi and Voss, from Stephen Edwards' Apple ][+) in
 # rtl/src, our glue in rtl/trx (14M enable, a phase accumulator on the host's sys_clk for NTSC or PAL, the aux RAM in the DDR2 behind a cache,
-# the artifact colour picture into a frame buffer for the pixel layer, the bit level Disk II with its quarter-track window, the slot 7 hard disk card).
+# the artifact colour picture into a frame buffer for the pixel layer, the bit level Disk II with its quarter-track window, the slot 7 hard disk card,
+# the Mockingboard in slot 4).
 # One flat table, read by tools/trx64cfg.py core(): the build (tools/build_core.sh), the key (ci/keys.py), the pack (tools/pack_core.sh).
 id           = "apple2"
 name         = "Apple IIe"
 short        = "APL2"
-version      = "0.6.0"
+version      = "0.7.0"
 parts        = ["t50", "t100"]
 experimental = true
 # the blocks the gateware reads (each blocks/<name>/, staged by tools/build_core.sh): a change in another block does not move this core's key.
@@ -18,7 +19,8 @@ rtl          = [
   "rtl/src/R65Cx2.vhd", "rtl/src/timing_generator.vhd", "rtl/src/video_generator.vhd",
   "rtl/src/drive_ii.vhd", "rtl/src/disk_ii.vhd", "rtl/src/apple2.vhd",
   "rtl/mouse/pia6821.vhd", "rtl/mouse/applemouse.vhd",
-  "rtl/trx/a2_ram.vhd", "rtl/trx/a2_glue.vhd", "rtl/trx/a2_trk.vhd", "rtl/trx/a2_hdd.vhd", "rtl/trx/a2_palette_pkg.vhd",
+  "rtl/trx/a2_ram.vhd", "rtl/trx/a2_glue.vhd", "rtl/trx/a2_trk.vhd", "rtl/trx/a2_hdd.vhd",
+  "rtl/trx/a2_via6522.vhd", "rtl/trx/a2_ay8913.vhd", "rtl/trx/a2_mb.vhd", "rtl/trx/a2_palette_pkg.vhd",
   "rtl/trx/a2_pix.vhd", "rtl/trx/a2_win.vhd", "rtl/trx/a2_regs.vhd", "rtl/trx/a2_aux.vhd", "rtl/trx/a2_core.vhd",
   "rtl/mouse/jt6805/jtframe_6805mcu.v", "rtl/mouse/jt6805/jt6805.v", "rtl/mouse/jt6805/jt6805_alu.v",
   "rtl/mouse/jt6805/jt6805_ctrl.v", "rtl/mouse/jt6805/jt6805_regs.v",

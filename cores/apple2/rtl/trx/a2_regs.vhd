@@ -15,6 +15,7 @@
 --                     b4 scanlines, b5 character set (the ROMSWITCH pin: 0 first 4 KB of the character ROM file, 1 second), b6 swap the joystick ports,
 --                     b7 the machine's standard (T316): 1 PAL (312 lines, 14.25045 MHz), 0 NTSC (262 lines, 14.31818 MHz); taken while the machine is in reset
 --   0A2 CAPS     RW   b0 CAPS LOCK as the app knows it (the C64U's SHIFT LOCK, bling_io 0x10100802 b1); 1 at power-up, so letters are capitals until the app says otherwise
+--   0A3 SND      RW   b0 the Mockingboard in slot 4 (T384): 1 the card is there, 0 the slot is empty; taken while the machine is in its cold reset. b1 its sound: 0 stereo, 1 mono; at once
 --   0A4 STATUS   R    b0 machine in reset, b1 held (Freeze), b2 cold reset running, b3 CAPS LOCK, b4 aux RAM waits for the DDR2 now
 --   0A8-0A9 FRAMES    R   Apple frame counter (low 16 bits)
 --   0AC-0AD CPUADDR   R   the CPU's address bus (a sample)
@@ -73,6 +74,7 @@ entity a2_regs is
     cold_tgl : out std_logic;
     cfg      : out std_logic_vector(7 downto 0);
     caps     : out std_logic;
+    snd      : out std_logic_vector(1 downto 0);
     aux_base : out std_logic_vector(31 downto 0);
     fb_base  : out std_logic_vector(31 downto 0);
     fb_stride : out std_logic_vector(31 downto 0);
@@ -112,6 +114,7 @@ architecture rtl of a2_regs is
   constant R_A2_MACHINE_CTRL : integer := 16#0A0#;
   constant R_A2_MACHINE_CFG : integer := 16#0A1#;
   constant R_A2_MACHINE_CAPS : integer := 16#0A2#;
+  constant R_A2_MACHINE_SND : integer := 16#0A3#;
   constant R_A2_MACHINE_STATUS : integer := 16#0A4#;
   constant R_A2_MACHINE_FRAMES : integer := 16#0A8#;
   constant R_A2_MACHINE_CPUADDR : integer := 16#0AC#;
@@ -158,6 +161,7 @@ architecture rtl of a2_regs is
   signal cold_r  : std_logic := '0';
   signal cfg_r   : std_logic_vector(7 downto 0) := x"00";
   signal caps_r  : std_logic := '1';
+  signal snd_r   : std_logic_vector(1 downto 0) := "00";
   signal abase_r : std_logic_vector(31 downto 0) := x"01100000";
   signal fbase_r : std_logic_vector(31 downto 0) := x"01D00000";
   signal fstr_r  : std_logic_vector(31 downto 0) := x"00100000";
@@ -196,6 +200,7 @@ begin
   cold_tgl <= cold_r;
   cfg      <= cfg_r;
   caps     <= caps_r;
+  snd      <= snd_r;
   aux_base <= abase_r;
   fb_base  <= fbase_r;
   fb_stride <= fstr_r;
@@ -258,6 +263,7 @@ begin
                           if wdata(2) = '1' then cold_r <= not cold_r; end if;
           when R_A2_MACHINE_CFG => cfg_r <= wdata;
           when R_A2_MACHINE_CAPS => caps_r <= wdata(0);
+          when R_A2_MACHINE_SND => snd_r <= wdata(1 downto 0);
           when R_A2_VIDEO_FB_BASE => fbase_r(7 downto 0) <= wdata;
           when R_A2_VIDEO_FB_BASE + 1 => fbase_r(15 downto 8) <= wdata;
           when R_A2_VIDEO_FB_BASE + 2 => fbase_r(23 downto 16) <= wdata;
@@ -325,6 +331,7 @@ begin
           when R_A2_MACHINE_CTRL => q <= ctrl_r;
           when R_A2_MACHINE_CFG => q <= cfg_r;
           when R_A2_MACHINE_CAPS => q <= "0000000" & caps_r;
+          when R_A2_MACHINE_SND => q <= "000000" & snd_r;
           when R_A2_MACHINE_STATUS => q <= sv_q(8 * 16 + 7 downto 8 * 16);
           when R_A2_MACHINE_FRAMES => q <= sv_q(7 downto 0);
           when R_A2_MACHINE_FRAMES + 1 => q <= sv_q(15 downto 8);

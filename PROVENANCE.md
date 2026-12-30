@@ -22,6 +22,8 @@ The third-party RTL parts, each with its header terms, the sha256 of the pristin
 | `rtl/mouse/jt6805/` | jt6805 of Jose Tejada (JTCORES) | GPL v3 in every file | inferred RAM and microcode ROM, a declaration order |
 | `rtl/roms/hdd.a65` | [Apple-IIgs_MiSTer](https://github.com/MiSTer-devel/Apple-IIgs_MiSTer) at commit `9adbba8622f378253765b7d438b6cbcc4d03fc57`: the AppleWin hard disk controller firmware | GPL v2 or later | two comment lines |
 | `rtl/trx/a2_palette_pkg.vhd` | derived from NanoApple2's `vga_controller.vhd` | no terms in the file | palettes as a table |
+| `rtl/trx/a2_via6522.vhd` | the 6522 of [trx64-mc/vc20](https://github.com/trx64-mc/vc20) (`cores/vc20/rtl/src/vc20_via6522.vhd`), from [VIC20Nano](https://github.com/MiSTle-Dev/VIC20Nano): Gideon Zweijtzer | GPL 3.0 | IER bit 7, the timers survive a reset, start values |
+| `rtl/trx/a2_ay8913.vhd` | the YM2149 of the ZX Next core of TRX64U MultiCore (`cores/zxnext/rtl/audio/ym2149.vhd`), from [ZX_Spectrum_Next_FPGA](https://gitlab.com/SpectrumNext/ZX_Spectrum_Next_FPGA): MikeJ 2005 | BSD style, three conditions | reset value of R7, reads back as an AY-3-8913, start values |
 | the other files of `rtl/trx/`, `layer2_apple2.v`, `app/`, `sim/` | written for TRX64U MultiCore | GPL-3.0 | |
 
 `rtl/NOTICE` also lists what was not taken from upstream on purpose.

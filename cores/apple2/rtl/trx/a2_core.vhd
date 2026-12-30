@@ -129,6 +129,8 @@ architecture rtl of a2_core is
   signal abase_c, fbase_c, fstride_c : std_logic_vector(31 downto 0);
   signal cold_c, mbtn_c, caps_c : std_logic;
   signal caps_s1, caps_s2 : std_logic := '1';
+  signal snd_c    : std_logic_vector(1 downto 0);
+  signal snd_s1, snd_s2 : std_logic_vector(1 downto 0) := "00";
   signal inj_c    : std_logic_vector(6 downto 0);
   signal ctrl_s1, ctrl_s2, cfg_s1, cfg_s2, dctl_s1, dctl_s2 : std_logic_vector(7 downto 0) := (others => '0');
   signal sel_s1, sel_s2 : std_logic_vector(3 downto 0) := (others => '0');
@@ -139,7 +141,7 @@ architecture rtl of a2_core is
   signal bits1_s1, bits1_s2, bits2_s1, bits2_s2, hsz1_s1, hsz1_s2, hsz2_s1, hsz2_s2 : std_logic_vector(15 downto 0) := (others => '0');
   signal trkfl_s1, trkfl_s2 : std_logic_vector(1 downto 0) := (others => '0');
   signal inj_s, inj_m : std_logic_vector(6 downto 0) := (others => '0');
-  attribute ASYNC_REG of ctrl_s1, cfg_s1, caps_s1, sel_s1, dctl_s1, pal_s1, abase_s1, tgl_s1, tgl_s2, dcfg_s1, hctl_s1, hres_s1, bits1_s1, bits2_s1, hsz1_s1, hsz2_s1, trkfl_s1 : signal is "TRUE";
+  attribute ASYNC_REG of ctrl_s1, cfg_s1, caps_s1, snd_s1, sel_s1, dctl_s1, pal_s1, abase_s1, tgl_s1, tgl_s2, dcfg_s1, hctl_s1, hres_s1, bits1_s1, bits2_s1, hsz1_s1, hsz2_s1, trkfl_s1 : signal is "TRUE";
   signal chg_p, fl_p, ack_p : std_logic_vector(1 downto 0);
   signal inj_p, cold_req, hdd_ack_p, lat_clr : std_logic;
   -- ---------------------------------------------------------------- clock enable, reset, pause
@@ -210,6 +212,12 @@ architecture rtl of a2_core is
   signal starved, cell_noise, cpu_step, cpu_wait_h : std_logic;
   signal starved_c : unsigned(15 downto 0) := (others => '0');
   signal noise_c   : unsigned(31 downto 0) := (others => '0');
+  -- the Mockingboard (slot 4)
+  signal mb_on     : std_logic := '0';          -- SND b0 as it was in the last cold reset
+  signal mb_rst    : std_logic := '1';
+  signal mb_sel, mb_irq_n : std_logic;
+  signal mb_do     : unsigned(7 downto 0);
+  signal mb_l, mb_r : unsigned(9 downto 0);
   -- the slot 7 card
   signal hdd_do    : unsigned(7 downto 0);
   signal hrom_addr : unsigned(7 downto 0);
@@ -296,6 +304,7 @@ begin
       ctrl_s1 <= ctrl_c; ctrl_s2 <= ctrl_s1;
       cfg_s1 <= cfg_c; cfg_s2 <= cfg_s1;
       caps_s1 <= caps_c; caps_s2 <= caps_s1;
+      snd_s1 <= snd_c; snd_s2 <= snd_s1;
       sel_s1 <= sel_c; sel_s2 <= sel_s1;
       dctl_s1 <= dctl_c; dctl_s2 <= dctl_s1;
       pal_s1 <= pal_c; pal_s2 <= pal_s1;
@@ -373,8 +382,9 @@ begin
 
   -- ================================================================ the machine
   k_m <= unsigned(k_code);
-  pd  <= disk_do when (io_select(6) or device_select(6)) = '1' else hdd_do when (io_select(7) or device_select(7)) = '1' else mouse_do when mouse_oe = '1' else float_bus;
-  irq_n_m <= mouse_irq_n;
+  pd  <= disk_do when (io_select(6) or device_select(6)) = '1' else hdd_do when (io_select(7) or device_select(7)) = '1' else mouse_do when mouse_oe = '1' else
+         mb_do when mb_sel = '1' else float_bus;
+  irq_n_m <= mouse_irq_n and mb_irq_n;
   machine : entity work.apple2
     port map (
       CLK_14M => sys_clk, CE_14M => ce, PALMODE => pal_l, ROMSWITCH => cfg_s2(5),
@@ -531,6 +541,20 @@ begin
     mouse_do <= (others => '0'); mouse_oe <= '0'; mouse_irq_n <= '1'; b_mrom_q <= (others => '0'); b_mmcu_q <= (others => '0');
   end generate;
 
+  -- ================================================================ the Mockingboard (slot 4, T384)
+  -- the card comes and goes only with a cold reset: the app writes SND for the live item too, and a Ctrl-Reset must not put a card into a running system
+  process (sys_clk)
+  begin
+    if rising_edge(sys_clk) then
+      if cold_active = '1' then mb_on <= snd_s2(0); end if;
+      mb_rst <= rst_m or not mb_on;
+    end if;
+  end process;
+  mb_sel <= io_select(4) and mb_on;
+  mb : entity work.a2_mb
+    port map (clk => sys_clk, ce => ce, phi0 => phase_zero, step => cpu_step, rst => mb_rst, sel => mb_sel, addr => cpu_addr(7 downto 0),
+              we => cpu_we_m, d_in => cpu_d, d_out => mb_do, irq_n => mb_irq_n, snd_l => mb_l, snd_r => mb_r);
+
   -- ================================================================ keyboard, game port, sound
   keyb : entity work.a2_keys
     generic map (REPEAT_DELAY => REPEAT_DELAY, REPEAT_RATE => REPEAT_RATE)
@@ -541,7 +565,7 @@ begin
     port map (clk => sys_clk, rst => rst_m, ce => ce, cyc => phase_zero_r, strobe => pdl_strobe, joy1 => joy1, joy2 => joy2,
               swap => cfg_s2(6), open_apple => open_apple, closed_apple => closed_apple, gameport => gameport);
   snd : entity work.a2_audio
-    port map (clk => sys_clk, spk => speaker, mute => held, mclk => mclk, audio_l => au_l, audio_r => au_r);
+    port map (clk => sys_clk, spk => speaker, mute => held, mb_l => mb_l, mb_r => mb_r, mb_rst => mb_rst, mono => snd_s2(1), mclk => mclk, audio_l => au_l, audio_r => au_r);
   audio_l <= std_logic_vector(au_l);
   audio_r <= std_logic_vector(au_r);
 
@@ -685,7 +709,7 @@ begin
     port map (clk => cpu_clk, we => cw_we, re => cw_re, addr => cw_addr, wdata => cw_wdata, rdata => cw_rdata, ack => cw_ack, irq => cw_irq,
               build => build, ddr_cal => ddr_cal, px_we => px_we, px_re => px_re, px_rdata => px_rdata,
               ev_vsync => px_ev_vsync, ev_flip => px_ev_flip, ev_frame => ev_frame, ev_track => ev_track, ev_hdd => ev_hdd,
-              ctrl => ctrl_c, cold_tgl => cold_c, cfg => cfg_c, caps => caps_c, aux_base => abase_c, fb_base => fbase_c, fb_stride => fstride_c,
+              ctrl => ctrl_c, cold_tgl => cold_c, cfg => cfg_c, caps => caps_c, snd => snd_c, aux_base => abase_c, fb_base => fbase_c, fb_stride => fstride_c,
               win_sel => sel_c, disk_ctl => dctl_c, disk_cfg => dcfg_c, bits1 => bits1_c, bits2 => bits2_c, trkfl => trkfl_c,
               hdd_ctl => hctl_c, hdd_sz1 => hsz1_c, hdd_sz2 => hsz2_c, hdd_res => hres_c, palette => pal_c, cmd_tgl => cmd_c, key_inj => inj_c,
               mouse_dx => mdx_c, mouse_dy => mdy_c, mouse_btn => mbtn_c, sysv => sysv);

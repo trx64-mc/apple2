@@ -20,6 +20,8 @@ Rows of `cores/apple2/` under another licence (details and sha256 in `cores/appl
 | `cores/apple2/rtl/mouse/pia6821.vhd` | John E. Kent: "adheres to the GNU public license" |
 | `cores/apple2/rtl/mouse/jt6805/` | Jose Tejada: GPL v3 |
 | `cores/apple2/rtl/roms/hdd.a65` | AppleWin hard disk controller firmware: GPL v2 or later |
+| `cores/apple2/rtl/trx/a2_via6522.vhd` | Gideon Zweijtzer: "GPL 3.0" (in the header) |
+| `cores/apple2/rtl/trx/a2_ay8913.vhd` | MikeJ: BSD style, three conditions (in the header) |
 
 A rights holder who sees a problem with a part listed here can write to this repository's issues; the part is removed.
 

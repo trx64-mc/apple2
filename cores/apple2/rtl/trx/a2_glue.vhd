@@ -4,7 +4,7 @@
 --   a2_nco     the 14M enable: a phase accumulator of the standard and the host clock
 --   a2_keys    the C64 keyboard matrix into the Apple //e keyboard (key code, strobe, any-key-down, buttons)
 --   a2_game    the game port: four 558 one-shot timers, the buttons
---   a2_audio   the speaker toggle into 24 bit samples in mclk
+--   a2_audio   the speaker toggle and the Mockingboard's two sums into 24 bit stereo samples in mclk
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -311,7 +311,10 @@ end architecture;
 -- Audio: the speaker (1 bit, toggled by $C030) averaged over 682 sys_clk (46.2 kHz at 31.5 MHz on mode 0, 47.99 kHz at 32.7273 MHz), centred,
 -- smoothed by a first order low pass (y += 3/4 (x - y), about 10.6 kHz), scaled to a signed 24 bit sample and
 -- handed to mclk by a toggle: the sample is stable for 682 clocks, mclk reads it two clocks after the toggle.
--- `mute` (Freeze) forces the next samples to exactly 0.
+-- T384: the Mockingboard's two sums (0..765 a side) are averaged over the same 682 clocks, their DC is taken out by a first order high pass
+-- (dc += (x - dc) / 1024, 7.2-7.5 Hz) and 8 x the rest is added to the speaker's sample of that side: at most 5,570,576 of 8,388,607. `mono`
+-- gives both sides the mean of the two. mb_rst (reset, or the card is Off) clears the high pass: the sample is then the speaker's alone.
+-- `mute` (Freeze) forces the next samples to exactly 0; the high pass keeps its state for the time after it.
 ----------------------------------------------------------------------------------------------
 library ieee;
 use ieee.std_logic_1164.all;
@@ -322,6 +325,10 @@ entity a2_audio is
     clk     : in  std_logic;
     spk     : in  std_logic;
     mute    : in  std_logic;
+    mb_l    : in  unsigned(9 downto 0);
+    mb_r    : in  unsigned(9 downto 0);
+    mb_rst  : in  std_logic;
+    mono    : in  std_logic;
     mclk    : in  std_logic;
     audio_l : out signed(23 downto 0);
     audio_r : out signed(23 downto 0)
@@ -335,16 +342,31 @@ architecture rtl of a2_audio is
   signal y    : signed(23 downto 0) := (others => '0');
   signal tgl  : std_logic := '0';
   signal t_s  : std_logic_vector(2 downto 0) := (others => '0');
-  signal smp  : signed(23 downto 0) := (others => '0');
+  signal smp_l, smp_r : signed(23 downto 0) := (others => '0');
   attribute ASYNC_REG : string;
   attribute ASYNC_REG of t_s : signal is "TRUE";
+  type u20x2 is array (0 to 1) of unsigned(19 downto 0);
+  type u30x2 is array (0 to 1) of unsigned(29 downto 0);
+  type s24x2 is array (0 to 1) of signed(23 downto 0);
+  signal macc : u20x2 := (others => (others => '0'));       -- the running sums, at most 765 x 682 = 521,730
+  signal mx   : u20x2 := (others => (others => '0'));       -- the last window's
+  signal dc   : u30x2 := (others => (others => '0'));       -- the high pass: the mean with 10 fraction bits
+  signal mz   : s24x2 := (others => (others => '0'));       -- 8 x (mx - dc)
+  signal o    : s24x2 := (others => (others => '0'));
+  signal st1  : std_logic := '0';
+  signal mq   : std_logic := '0';
 begin
   process (clk)
     variable x : signed(23 downto 0);
     variable s : unsigned(9 downto 0);
     variable ny : signed(23 downto 0);
+    variable m0, m1 : unsigned(19 downto 0);
+    variable m2 : unsigned(20 downto 0);
+    variable h : signed(20 downto 0);
   begin
     if rising_edge(clk) then
+      m0 := macc(0) + resize(mb_l, 20);
+      m1 := macc(1) + resize(mb_r, 20);
       s := acc;
       if spk = '1' then s := acc + 1; end if;
       if cnt = WIN-1 then
@@ -359,10 +381,35 @@ begin
           y <= ny;
         end if;
         tgl <= not tgl;
+        mq <= mute;
+        if mono = '1' then
+          m2 := resize(m0, 21) + resize(m1, 21);
+          mx(0) <= m2(20 downto 1); mx(1) <= m2(20 downto 1);
+        else
+          mx(0) <= m0; mx(1) <= m1;
+        end if;
+        macc <= (others => (others => '0'));
       else
         cnt <= cnt + 1;
         acc <= s;
+        macc(0) <= m0; macc(1) <= m1;
       end if;
+      -- one clock after the window: the high pass; the clock after that: the sum (mclk reads o at the earliest two mclk periods after the toggle, 5 clocks)
+      if cnt = WIN-1 then st1 <= '1'; else st1 <= '0'; end if;
+      for i in 0 to 1 loop
+        if mb_rst = '1' then
+          dc(i) <= (others => '0'); mz(i) <= (others => '0');
+        elsif st1 = '1' then
+          h := signed(resize(mx(i), 21)) - signed(resize(dc(i)(29 downto 10), 21));
+          if mq = '1' then
+            mz(i) <= (others => '0');
+          else
+            mz(i) <= shift_left(resize(h, 24), 3);
+            dc(i) <= unsigned(signed(dc(i)) + resize(h, 30));
+          end if;
+        end if;
+        o(i) <= y + mz(i);
+      end loop;
     end if;
   end process;
 
@@ -371,10 +418,11 @@ begin
     if rising_edge(mclk) then
       t_s <= t_s(1 downto 0) & tgl;
       if t_s(2) /= t_s(1) then
-        smp <= y;
+        smp_l <= o(0);
+        smp_r <= o(1);
       end if;
     end if;
   end process;
-  audio_l <= smp;
-  audio_r <= smp;
+  audio_l <= smp_l;
+  audio_r <= smp_r;
 end architecture;
