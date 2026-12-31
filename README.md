@@ -26,6 +26,7 @@ What the code does:
 - **ROM versions**: the menu names a known dump of the Disk II ROM, and the host's ROM import (F8 System > `Cores and ROMs`, key **I**) finds such a dump under any file name. No file is refused for its checksum.
 - **For scripts on the network**: the core describes status panels (the drives, the machine) and its mount and eject operations to clients of its web interface.
 - **A folder up** in the Library puts the cursor on the folder you came from.
+- **Bug report** in the core's F8 writes the report now. Before, it did nothing ([#563](https://github.com/Jondalar/TRX64U-MultiCore/issues/563)).
 - Built with SDK 0.11.0. New bitstreams.
 
 ## New in 0.7.0
