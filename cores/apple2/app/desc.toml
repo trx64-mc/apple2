@@ -62,6 +62,9 @@ role = "Disk II ROM"
 names = ["diskii.rom"]
 sizes = [256]
 put_op = "apple2.put_diskrom"
+sha1 = [
+    "d4181c9f046aafc3fb326b381baac809d9e38d16 diskii 341-0027 P5",
+]
 
 # ---- settings: six rows write the one register CFG (five through apple2.set_cfg, System Mode through apple2.set_sysmode), every item rereads all of them; the Mockingboard's two are bits of SND (reg_bind)
 [[core_setting]]
