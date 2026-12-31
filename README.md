@@ -17,6 +17,17 @@ What the code does:
 - Slot 4 is a Mockingboard: two 6522 and two AY-3-8913, six voices in stereo.
 - The AppleMouse card is in the core.
 
+## New in 0.8.0
+
+- **Optical sound**: the 3.5 mm audio jack is also an optical S/PDIF output (a mini-TOSLINK cable). It carries the sound of the core.
+- **The LEDs of the case** show what you choose in the host's F8 System (`LED 1` to `LED 3`, MultiCore 0.4.1); the core reads the choice when it starts. `Drive` is on while a Disk II motor runs or the hard disk card is served, `Hard disk` at a hard disk access alone. `Audio filter` stays dark: the Apple has none.
+- **A steadier picture for capture devices**: the HDMI vertical sync now starts together with a horizontal one.
+- **Picture changes**: the pause and the time of the question `Keep this picture?` follow the host's `Sync pause` and `Confirm time` (MultiCore 0.4.1).
+- **ROM versions**: the menu names a known dump of the Disk II ROM, and the host's ROM import (F8 System > `Cores and ROMs`, key **I**) finds such a dump under any file name. No file is refused for its checksum.
+- **For scripts on the network**: the core describes status panels (the drives, the machine) and its mount and eject operations to clients of its web interface.
+- **A folder up** in the Library puts the cursor on the folder you came from.
+- Built with SDK 0.11.0. New bitstreams.
+
 ## New in 0.7.0
 
 - **Mockingboard**: a stereo sound card in slot 4, on by default. It is the Mockingboard A: two 6522 with their timer interrupts, two AY-3-8913 (the first left, the second right), no speech chip. Games and music programs that look for a Mockingboard in slot 4 find it. Its sound is mixed with the Apple's speaker.
