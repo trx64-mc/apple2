@@ -419,3 +419,42 @@ pc_keys = true
 # the slots of the core's own media engine; their three functions (spec, mount, eject) are code
 [mount]
 names = ["D1", "D2", "S7.1", "S7.2"]
+
+# ---- what the web page and a terminal see (T389 D10, D11; api.md 10.2, 10.3)
+[[panel]]
+title = "DRIVES"
+rows = [
+  { label = "D1:", state = "apple2.d1.image" },
+  { label = "D2:", state = "apple2.d2.image" },
+  { label = "S7 unit 1", state = "apple2.s71.image" },
+  { label = "S7 unit 2", state = "apple2.s72.image" },
+]
+
+[[panel]]
+title = "MACHINE"
+rows = [
+  { label = "System Mode", setting = "System Mode" },
+  { label = "Display", setting = "Display" },
+  { label = "Palette", setting = "Palette" },
+  { label = "Mockingboard", setting = "Mockingboard (cold start)" },
+]
+
+[[command]]
+op = "apple2.mount"
+title = "Mount a floppy"
+help = "Puts a floppy image into D1: (drive 0) or D2: (drive 1); boot 1 cold starts the machine."
+
+[[command]]
+op = "apple2.eject"
+title = "Eject a floppy"
+help = "Takes the floppy out of D1: (drive 0) or D2: (drive 1)."
+
+[[command]]
+op = "apple2.hdd_mount"
+title = "Mount a hard disk"
+help = "Puts a volume into slot 7, unit 1 (unit 0) or unit 2 (unit 1); boot 1 cold starts the machine."
+
+[[command]]
+op = "apple2.hdd_eject"
+title = "Eject a hard disk"
+help = "Takes the volume out of slot 7, unit 1 (unit 0) or unit 2 (unit 1)."
